@@ -12,6 +12,13 @@ static const struct gpio_dt_spec dir_a = GPIO_DT_SPEC_GET(DT_PATH(zephyr_user), 
 static const struct gpio_dt_spec pwm_set_tp = GPIO_DT_SPEC_GET(DT_PATH(zephyr_user), pwm_set_gpios);
 static const struct pwm_dt_spec pwm_out = PWM_DT_SPEC_GET_BY_NAME(DT_PATH(zephyr_user), pwm_out);
 
+/* PCB only (boards/pcb.overlay): L298 bridge B, the left motor, follows bridge A */
+#define HAS_BRIDGE_B DT_NODE_HAS_PROP(DT_PATH(zephyr_user), dir_b_gpios)
+#if HAS_BRIDGE_B
+static const struct gpio_dt_spec dir_b = GPIO_DT_SPEC_GET(DT_PATH(zephyr_user), dir_b_gpios);
+static const struct pwm_dt_spec pwm_out_b = PWM_DT_SPEC_GET_BY_NAME(DT_PATH(zephyr_user), pwm_out_b);
+#endif
+
 /* DRIVE and PID both write the motor outputs */
 static K_MUTEX_DEFINE(drive_lock);
 static bool braking; /* guarded by drive_lock */
@@ -27,6 +34,10 @@ static void apply(bool brake, uint8_t duty) {
     }
     gpio_pin_set_dt(&dir_a, !brake);
     pwm_set_pulse_dt(&pwm_out, (pwm_out.period * duty) / 100U);
+#if HAS_BRIDGE_B
+    gpio_pin_set_dt(&dir_b, !brake);
+    pwm_set_pulse_dt(&pwm_out_b, (pwm_out_b.period * duty) / 100U);
+#endif
     gpio_pin_toggle_dt(&pwm_set_tp);
 }
 
@@ -109,6 +120,16 @@ int n3_start(void) {
     if (ret < 0) {
         return ret;
     }
+#if HAS_BRIDGE_B
+    if (!pwm_is_ready_dt(&pwm_out_b) || !gpio_is_ready_dt(&dir_b)) {
+        printk("Bridge B not ready.\n");
+        return -ENODEV;
+    }
+    ret = gpio_pin_configure_dt(&dir_b, GPIO_OUTPUT_INACTIVE);
+    if (ret < 0) {
+        return ret;
+    }
+#endif
 
     /* Power up braked */
     k_mutex_lock(&drive_lock, K_FOREVER);

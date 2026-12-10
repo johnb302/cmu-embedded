@@ -1,67 +1,64 @@
-Comment,Designator,Qty,"Qty to order (+10%, min +2)",Footprint,MPN,Manufacturer,LCSC Part #,Basic/Extended,Source
-100nF,"C201,C202,C301,C302,C303,C304,C307,C308,C523,C524,C525,C603,C604,C702,C703,C706,C707,C709,C710,C711,C712,C803,C804,C903,C904,C1003,C1004,C1102,C1103,C1106,C1107,C1109,C1110,C1111,C1112,C1203,C1204,C1303,C1304",39,43,C_0603_1608Metric,KGM15AR71C104KT,KYOCERA AVX,C18522636,Extended,Tom's List
-470μF,"C203,C305,C501",3,5,CP_Elec_10x12.6,A768MS477M1ELAE017,KEMET,C1517666,Extended,JLCPCB (25 V version of Tom's List part A768KS477M1CLAE017)
-100nF 50V,"C306,C508,C509,C510",4,6,C_0603_1608Metric,CC0603KRX7R9BB104,YAGEO,C14663,Basic,JLCPCB
-1nF,"C309,C310",2,4,C_0603_1608Metric,GCM1885C2A102FA16D,Murata,C2219251,Extended,Tom's List
-47μF,C401,1,3,C_1206_3216Metric,CL31A476MPHNNNE,Samsung,C96123,Basic,JLCPCB
-10μF,"C502,C503,C504,C505,C506,C507",6,8,C_0805_2012Metric,CL21A106KAYNNNE,Samsung,C15850,Basic,JLCPCB
-10nF,"C511,C512,C513",3,5,C_0603_1608Metric,CL10B103KB8NNNC,Samsung,C1589,Extended,JLCPCB
-33pF,C514,1,3,C_0603_1608Metric,CC0603JRNPO9BN330,YAGEO,C107047,Extended,JLCPCB
-30pF,"C515,C516",2,4,C_0603_1608Metric,CC0603JRNPO9BN300,YAGEO,C113797,Extended,JLCPCB
-22μF,"C517,C518,C519,C520,C521,C522",6,8,C_0805_2012Metric,GRM219R61C226ME15L,Murata,C162295,Extended,Tom's List
-22pF,"C601,C602,C701,C704,C801,C802,C901,C902,C1001,C1002,C1101,C1104,C1201,C1202,C1301,C1302",16,18,C_0603_1608Metric,C0603C220J1GACTU,KEMET,C2168649,Extended,Tom's List
-1μF,"C705,C1105",2,4,C_0603_1608Metric,CC0603JRX7R7BB105,YAGEO,C519560,Extended,Tom's List
-4.7μF,"C708,C713,C1108,C1113",4,6,C_0805_2012Metric,GRM21BR71C475KE51L,Murata,C408144,Extended,Tom's List
-D_Schottky,"D301,D302,D303,D304,D305,D306,D307,D308",8,10,D_SMB,SK520B,SMC Diode Solutions,C139681,Extended,Tom's List
-LED_Red,"D401,D402,D403,D701,D702,D703,D1101,D1102,D1103",9,11,LED_0603_1608Metric,LTST-C190KRKT,Lite-On,C94869,Extended,Tom's List
-BZT52C10,D501,1,3,D_SOD-123,BZT52C10,,C173431,Extended,JLCPCB
-LED_Yellow,"D704,D705,D1104,D1105",4,6,LED_0603_1608Metric,LTST-C190KSKT,Lite-On,C125095,Extended,Tom's List
-15A,F501,1,3,Fuseholder_Blade_Mini_Keystone_3568,3568,Keystone Electronics,C5249699,Extended,JLCPCB
-CAN A Connector,J101,1,3,PinHeader_1x03_P2.54mm_Vertical,PZ254V-11-03P,,C2937625,Extended,Tom's List (2.54 mm headers)
-CAN B Connector,J102,1,3,PinHeader_1x03_P2.54mm_Vertical,PZ254V-11-03P,,C2937625,Extended,Tom's List (2.54 mm headers)
-Conn_01x02,"J201,J202,J301,J302,J502,J503,J504,J505,J506",9,11,PinHeader_1x02_P2.54mm_Vertical,PZ254V-11-02P,,C492401,Extended,Tom's List (2.54 mm headers)
-Conn_01x03,"J203,J701,J1101",3,5,PinHeader_1x03_P2.54mm_Vertical,PZ254V-11-03P,,C2937625,Extended,Tom's List (2.54 mm headers)
-Conn_01x06 B6B-PH-SM4-TB,"J303,J304",2,4,JST_PH_B6B-PH-SM4-TB_1x06-1MP_P2.00mm_Vertical,B6B-PH-SM4-TB,JST,C471518,Extended,Tom's List
-Raspberry_Pi_4,J401,1,3,PinSocket_2x20_P2.54mm_Vertical,2.54-2*20P female,,C5124634,Extended,JLCPCB
-XT60,J501,1,3,AMASS_XT60-M_1x02_P7.20mm_Vertical,FIT0587,DFRobot,C98733,Extended,Tom's List
-Conn_01x02_Pin,"J601,J602,J801,J802,J901,J902,J1001,J1002,J1201,J1202,J1301,J1302",12,14,PinHeader_1x02_P2.54mm_Vertical,PZ254V-11-02P,,C492401,Extended,Tom's List (2.54 mm headers)
-Conn_01x06 PZ254V-11-06P,"J702,J1102",2,4,PinHeader_1x06_P2.54mm_Vertical,PZ254V-11-06P,,C492405,Extended,Tom's List (2.54 mm headers)
-6.8μH,L501,1,3,L_Sunlord_MWSA0603S,MWSA0603S-6R8MT,Sunlord,C408449,Extended,JLCPCB
-4.7μH,L502,1,3,L_Sunlord_MWSA0603S,MWSA0603S-4R7MT,Sunlord,C408447,Extended,JLCPCB
-3.3μH,L503,1,3,L_Sunlord_MWSA0603S,MWSA0603S-3R3MT,Sunlord,C408446,Extended,JLCPCB
-L_Ferrite,"L701,L1101",2,4,L_0603_1608Metric,742863160,Würth Elektronik,C2650942,Extended,Tom's List
-IPD90P03P4L-04-HXY,Q501,1,3,TO-252-2,IPD90P03P4L-04,HXY MOSFET,C20606270,Extended,JLCPCB
-120Ω,"R201,R202,R303,R304",4,6,R_0603_1608Metric,RC0603FR-07120RL,YAGEO,C114640,Extended,Tom's List
-1kΩ,R203,1,3,R_0603_1608Metric,ERJ-3EKF1001V,Panasonic,C118155,Extended,Tom's List
-40mΩ,R204,1,3,R_2512_6332Metric,WSL2512R0400FEA,Vishay Dale,C844291,Extended,JLCPCB
-10kΩ,"R301,R305,R308,R501,R503,R505,R507,R510,R514,R515,R516,R601,R704,R707,R801,R901,R1001,R1104,R1107,R1201,R1301",21,24,R_0603_1608Metric,CRCW060310K0FKEA,Vishay Dale,C844918,Extended,Tom's List
-20kΩ,"R302,R306",2,4,R_0603_1608Metric,0603WAF2002T5E,UNI-ROYAL,C4184,Basic,JLCPCB
-47kΩ,"R307,R502,R504,R506",4,6,R_0603_1608Metric,RC0603FR-0747KL,YAGEO,C105579,Extended,Tom's List
-330Ω,"R401,R402,R403,R701,R702,R703,R705,R706,R1101,R1102,R1103,R1105,R1106",13,15,R_0603_1608Metric,RC0603FR-07330RL,YAGEO,C105881,Extended,Tom's List
-30kΩ,"R508,R509",2,4,R_0603_1608Metric,0603WAF3002T5E,UNI-ROYAL,C22984,Basic,JLCPCB
-348kΩ,R511,1,3,R_0603_1608Metric,0603WAF3483T5E,UNI-ROYAL,C23006,Extended,JLCPCB
-220kΩ,R512,1,3,R_0603_1608Metric,0603WAF2203T5E,UNI-ROYAL,C22961,Basic,JLCPCB
-45.3kΩ,R513,1,3,R_0603_1608Metric,0603WAF4532T5E,UNI-ROYAL,C23058,Extended,JLCPCB
-0Ω,"R517,R518,R519",3,5,R_0603_1608Metric,RC0603JR-070RL,YAGEO,C95177,Extended,Tom's List
-SWT0210-045026GSA_REVA,"S401,S701,S702,S1101,S1102",5,7,SW_SWT0210-045026GSA_REVA,SWT0210-045026GSA,GCT,,-,Tom's List
-TestPoint (5015 SMT loop),"TP309,TP316,TP317,TP319,TP407,TP601,TP602,TP801,TP1002",9,11,TestPoint_Keystone_5015_Micro_Mini,5015,Keystone Electronics,C2906768,Extended,Tom's List
-"TestPoint (5001 black THT loop, GND)","TP212,TP214,TP312,TP314,TP408,TP502,TP503,TP603,TP903,TP1003,TP1203,TP1303",12,14,TestPoint_Keystone_5000-5004_Miniature,5001,Keystone Electronics,C238122,Extended,LCSC / DigiKey 36-5001-ND (check Tom's List first)
-INA180A1,U201,1,3,SOT-23-5,INA180A1IDBVR,Texas Instruments,C122228,Extended,JLCPCB
-L298N,U301,1,3,TO-220-15_P2.54x5.08mm_StaggerOdd_Lead4.58mm_Vertical,L298N,STMicroelectronics,C434589,Extended,Tom's List
-ACS712xLCTR-05B,"U302,U303",2,4,SOIC-8_3.9x4.9mm_P1.27mm,ACS712ELCTR-05B-T,Allegro MicroSystems,C44471,Extended,Tom's List
-TPS564252DRLR,"U501,U502,U503",3,5,SOT-563,TPS564252DRLR,Texas Instruments,C19191267,Extended,Tom's List
-MCP2515-xST,"U601,U801,U901,U1001,U1201,U1301",6,8,TSSOP-20_4.4x6.5mm_P0.65mm,MCP2515T-I/ST,Microchip Technology,C185941,Extended,Tom's List
-SN65HVD230,"U602,U802,U902,U1002,U1202,U1302",6,8,SOIC-8_3.9x4.9mm_P1.27mm,SN65HVD230MDREP,Texas Instruments,C2878159,Extended,Tom's List
-STM32F401RETx,"U701,U1101",2,4,LQFP-64_10x10mm_P0.5mm,STM32F401RET6TR,STMicroelectronics,C2053837,Extended,Tom's List
-CX3225SB16000H0FLJCC,"Y601,Y701,Y801,Y901,Y1001,Y1101,Y1201,Y1301",8,10,OSCCC320X250X60N,CX3225SB16000H0FLJCC,KYOCERA AVX,C1985207,Extended,Tom's List
-Heatsink for L298N (U301),HS301,1,1,HSINK_6396BG,6396BG,Boyd Laconia,-,-,DigiKey 6396BG-ND
-"Jumper shunt, 2.54 mm, 2-pos, closed top (18 installed; J502-J504 regulator-disable jumpers normally parked on one pin)","J201,J202,J301,J302,J502,J503,J504,J505,J506,J601,J602,J801,J802,J901,J902,J1001,J1002,J1201,J1202,J1301,J1302",21,24,-,SPC02SYAN,Sullins Connector Solutions,-,-,DigiKey S9001-ND
-Heatsink hardware (not on schematic): M3 x 8 mm pan-head machine screw (M3 x 10 also fits),(HS301 / U301),1,3,-,M3 x 8 mm pan head,-,-,-,Lab stock / hardware store
-Heatsink hardware (not on schematic): M3 hex nut,(HS301 / U301),1,3,-,M3 hex nut,-,-,-,Lab stock / hardware store
-Heatsink hardware (not on schematic): M3 split lock washer,(HS301 / U301),1,3,-,M3 lock washer,-,-,-,Lab stock / hardware store
-Thermal compound for L298N tab to heatsink (not on schematic; thin layer),(HS301 / U301),1,1,-,Non-conductive thermal paste (e.g. Arctic MX-4),-,-,-,Lab stock
-"15A MINI blade fuse (not on schematic, hand-installed in F501)",(F501 holder),1,3,-,0297015.WXNV,Littelfuse,C151095,Extended,DigiKey/LCSC (not on Tom's List)
-"Accessory (not on PCB): 1-4S LiPo AC balance charger, 2.5 A, XT60 output",-,1,1,-,M4AC (XT60 version),ToolKitRC,-,-,GetFPV: https://www.getfpv.com/batteries/battery-chargers/toolkitrc-m4ac-30w-2-5a-compact-ac-balance-charger-xt60.html
-"Accessory (not on PCB): LiPo fire-safe charging/storage bag, 260x130x180 mm",-,1,1,-,Lipo Safe Bag (B091L1XCF3),OVONIC,-,-,Amazon: https://www.amazon.com/dp/B091L1XCF3
-"Accessory (not on PCB): XT60H female to 4 mm banana bench-supply lead, 12 AWG, 30 cm (2 pcs)",-,1,1,-,XT60H female to 4mm banana (B0CMZSLDBG),FLY RC,-,-,Amazon: https://www.amazon.com/dp/B0CMZSLDBG
-"Accessory (not on PCB): 3S LiHV battery 11.4 V 3600 mAh 60C, XT60, JST-XH balance (charge in LiHV mode, 9 V firmware cutoff)",-,1,1,-,3S 3600mAh 60C LiHV (B0D2Y2RKYP),OVONIC,-,-,Amazon: https://www.amazon.com/dp/B0D2Y2RKYP
+Comment,Designator,Qty,"Qty to order (+10%, min +2)",Footprint,MPN,Manufacturer,Source,Vendor,Vendor part number,Link to order,Justification
+100nF,"C201,C202,C301,C302,C303,C304,C307,C308,C511,C512,C513,C523,C524,C525,C603,C604,C702,C703,C706,C707,C709,C710,C711,C712,C803,C804,C903,C904,C1003,C1004,C1102,C1103,C1106,C1107,C1109,C1110,C1111,C1112,C1203,C1204,C1303,C1304",42,47,C_0603_1608Metric,KGM15AR71C104KT,KYOCERA AVX,Course catalog v3,,,,
+470μF 16V,C203,1,3,CP_Elec_10x12.6,A768KS477M1CLAE017,KEMET,Course catalog v3,,,,
+470μF 25V,"C305,C501",2,4,CP_Elec_10x12.6,A768MS477M1ELAE017,KEMET,Specialty,DigiKey,399-A768MS477M1ELAE017CT-ND,https://www.digikey.com/en/products/detail/kemet/A768MS477M1ELAE017/13420034,"Bulk cap on the +12V battery rail (3S LiHV, 13.05 V max) that also feeds the L298N motor supply. Same series and case as the catalog A768KS477M1CLAE017 but 25 V instead of 16 V: motor current recirculating through D301-D308 can pump the rail above 16 V on a bench supply that cannot sink current. C203 (7.5 V rail) uses the catalog 16 V part."
+2.2μF 50V,"C306,C508,C509,C510",4,6,C_0603_1608Metric,GRT188R61H225KE13D,Murata Electronics,Course catalog v3,,,,
+1nF,"C309,C310",2,4,C_0603_1608Metric,GCM1885C2A102FA16D,Murata,Course catalog v3,,,,
+47μF,C401,1,3,C_1206_3216Metric,CL31A476MPHNNNE,Samsung,Specialty,DigiKey,1276-3063-1-ND,https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL31A476MPHNNNE/3888721,"Local bulk at the Raspberry Pi 4 5V input (J401), to ride through Pi load steps (up to ~3 A). Catalog tops out at 22 uF in 0805 and the board footprint is 1206."
+10μF,"C502,C503,C504,C505,C506,C507",6,8,C_0805_2012Metric,CL21A106KAYNNNE,Samsung,Specialty,DigiKey,1276-2891-1-ND,https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21A106KAYNNNE/3888549,"Input caps for the three TPS564252 bucks (2 each) on the 13 V battery rail. Catalog 0805 MLCCs (4.7 uF, 22 uF) are 16 V, only ~20% above max battery voltage; plugging in the XT60 can ring the input well past that. Any team running a TPS564252 from 3S will need the same part."
+30pF,"C514,C515",2,4,C_0603_1608Metric,CC0603GRNPO9BN300,YAGEO,Specialty,DigiKey,311-3352-1-ND,https://www.digikey.com/en/products/detail/yageo/CC0603GRNPO9BN300/5883556,"Feed-forward caps across the top feedback resistor on the 7.5 V and 5 V TPS564252 bucks (sets the loop zero with R511/R512). Catalog only has 4.3/7/22 pF; 22 pF moves the zero ~30%. The former 33 pF part on C514 was merged into this one, so there is one row instead of two."
+7pF,C516,1,3,C_0603_1608Metric,CL10C070CB8NNNC,Samsung Electro-Mechanics,Course catalog v3,,,,
+22μF,"C517,C518,C519,C520,C521,C522",6,8,C_0805_2012Metric,GRM219R61C226ME15L,Murata,Course catalog v3,,,,
+22pF,"C601,C602,C701,C704,C801,C802,C901,C902,C1001,C1002,C1101,C1104,C1201,C1202,C1301,C1302",16,18,C_0603_1608Metric,C0603C220J1GACTU,KEMET,Course catalog v3,,,,
+1μF,"C705,C1105",2,4,C_0603_1608Metric,EMK107B7105KA-T,Taiyo Yuden,Course catalog v3,,,,
+4.7μF,"C708,C713,C1108,C1113",4,6,C_0805_2012Metric,GRM21BR71C475KE51L,Murata,Course catalog v3,,,,
+D_Schottky,"D301,D302,D303,D304,D305,D306,D307,D308",8,10,D_SMB,SK520B,SMC Diode Solutions,Course catalog v3,,,,
+LED,"D401,D402,D403,D701,D702,D703,D1101,D1102,D1103",9,11,LED_0603_1608Metric,LTST-C190KRKT,Lite-On,Course catalog v3,,,,
+BZT52C10,D501,1,3,D_SOD-123,BZT52C10-7-F,Diodes Incorporated,Specialty,DigiKey,BZT52C10-FDICT-ND,https://www.digikey.com/en/products/detail/diodes-incorporated/BZT52C10-7-F/717726,Gate-source clamp for the reverse-battery P-FET Q501 (keeps Vgs inside +/-20 V). The catalog has no zener diodes.
+LED,"D704,D705,D1104,D1105",4,6,LED_0603_1608Metric,LTST-C190KSKT,Lite-On,Course catalog v3,,,,
+15A,F501,1,3,Fuseholder_Blade_Mini_Keystone_3568,3568,Keystone Electronics,Specialty,DigiKey,36-3568-ND,https://www.digikey.com/en/products/detail/keystone-electronics/3568/2137306,"PCB holder for the main battery fuse F501. 3S LiPo short-circuit current is hundreds of amps, so the board needs a fuse. The catalog has no fuse or holder."
+CAN A Connector,J101,1,3,PinHeader_1x03_P2.54mm_Vertical,PZ254V-11-03P,,Course catalog v3,,,,
+CAN B Connector,J102,1,3,PinHeader_1x03_P2.54mm_Vertical,PZ254V-11-03P,,Course catalog v3,,,,
+Conn_01x02,"J201,J202,J301,J302,J502,J503,J504,J505,J506",9,11,PinHeader_1x02_P2.54mm_Vertical,PZ254V-11-02P,,Course catalog v3,,,,
+Conn_01x03,"J203,J701,J1101",3,5,PinHeader_1x03_P2.54mm_Vertical,PZ254V-11-03P,,Course catalog v3,,,,
+Conn_01x06,"J303,J304",2,4,JST_PH_B6B-PH-SM4-TB_1x06-1MP_P2.00mm_Vertical,B6B-PH-SM4-TB,JST,Course catalog v3,,,,
+Raspberry_Pi_4,J401,1,2,PinSocket_2x20_P2.54mm_Vertical,2222,Adafruit,Specialty,Adafruit,2222,https://www.adafruit.com/product/2222,J401: 2x20 female socket that mates with the Raspberry Pi 4 GPIO header (CAN SPI and power to the Pi). The catalog 2.54 mm headers are single-row male strips.
+XT60,J501,1,3,AMASS_XT60-M_1x02_P7.20mm_Vertical,FIT0587,DFRobot,Course catalog v3,,,,
+Camera PWR,J507,1,3,PinHeader_1x02_P2.54mm_Vertical,PZ254V-11-02P,,Course catalog v3,,,,
+Conn_01x02_Pin,"J601,J602,J801,J802,J901,J902,J1001,J1002,J1201,J1202,J1301,J1302",12,14,PinHeader_1x02_P2.54mm_Vertical,PZ254V-11-02P,,Course catalog v3,,,,
+Conn_01x06,"J702,J1102",2,4,PinHeader_1x06_P2.54mm_Vertical,PZ254V-11-06P,,Course catalog v3,,,,
+6.8μH,L501,1,3,L_Sunlord_MWSA0603S,IHLP2525CZER6R8M01,Vishay Dale,Specialty,DigiKey,541-1011-1-ND,https://www.digikey.com/en/products/detail/vishay-dale/IHLP2525CZER6R8M01/1220676,"Buck inductor, 7.5 V rail. Fits the board footprint (7.0 x 6.6 mm; the IHLP-2525 land pattern is within 0.1 mm). The only catalog inductor (Eaton SDCHA1V8040, 4.7 uH) has an 8 mm-class body that does not fit. Values follow the TPS564252 L/Cout table for each output voltage. This replaces the Sunlord part, which is LCSC-only."
+4.7μH,L502,1,3,L_Sunlord_MWSA0603S,IHLP2525CZEK4R7M01,Vishay Dale,Specialty,DigiKey,541-IHLP2525CZEK4R7M01CT-ND,https://www.digikey.com/en/products/result?keywords=IHLP2525CZEK4R7M01,"Buck inductor, 5 V rail. Same reason as the 6.8 uH row. This is the EK variant, Vishay's recommended replacement for IHLP2525CZER4R7M01, which is constrained on DigiKey; either works."
+3.3μH,L503,1,3,L_Sunlord_MWSA0603S,IHLP2525CZER3R3M01,Vishay Dale,Specialty,DigiKey,541-1009-1-ND,https://www.digikey.com/en/products/detail/vishay-dale/IHLP2525CZER3R3M01/1220674,"Buck inductor, 3.3 V rail. Same reason as the 6.8 uH row."
+L_Ferrite,"L701,L1101",2,4,L_0603_1608Metric,742863160,Würth Elektronik,Course catalog v3,,,,
+IPD90P03P4L-04,Q501,1,3,TO-252-2,IPD90P03P4L04ATMA2,Infineon Technologies,Specialty,DigiKey,448-IPD90P03P4L04ATMA2CT-ND,https://www.digikey.com/en/products/detail/infineon-technologies/IPD90P03P4L04ATMA2/13618032,Reverse-polarity protection on the main battery input (a backwards XT60 would kill everything). Its few-milliohm Rds(on) means negligible drop at ~10 A. The catalog has no MOSFETs. This replaces the LCSC-only HXY clone with the genuine Infineon part.
+120Ω,"R201,R202,R303,R304",4,6,R_0603_1608Metric,RC0603FR-07120RL,YAGEO,Course catalog v3,,,,
+1kΩ,R203,1,3,R_0603_1608Metric,ERJ-3EKF1001V,Panasonic,Course catalog v3,,,,
+40mΩ,R204,1,3,R_2512_6332Metric,WSL2512R0400FEA,Vishay Dale,Specialty,DigiKey,WSLG-.04CT-ND,https://www.digikey.com/en/products/detail/vishay-dale/WSL2512R0400FEA/712567,"Current-sense shunt for the 7.5 V servo rail, read by U201 INA180A1 (20 V/V gives 0.8 V/A, ~4 A full scale at 3.3 V). The catalog has no milliohm shunt resistors."
+47kΩ,"R301,R305,R307,R502,R504,R506,R510",7,9,R_0603_1608Metric,RC0603FR-0747KL,YAGEO,Course catalog v3,,,,
+91kΩ,"R302,R306",2,4,R_0603_1608Metric,RMCF0603FT91K0,Stackpole Electronics Inc,Course catalog v3,,,,
+10kΩ,"R308,R501,R503,R505,R507,R514,R515,R516,R601,R704,R707,R801,R901,R1001,R1104,R1107,R1201,R1301",18,20,R_0603_1608Metric,CRCW060310K0FKEA,Vishay Dale,Course catalog v3,,,,
+330Ω,"R401,R402,R403,R701,R702,R703,R705,R706,R1101,R1102,R1103,R1105,R1106",13,15,R_0603_1608Metric,RC0603FR-07330RL,YAGEO,Course catalog v3,,,,
+30kΩ,"R508,R509",2,4,R_0603_1608Metric,RC0603FR-0730KL,YAGEO,Specialty,DigiKey,311-30.0KHRCT-ND,https://www.digikey.com/en/products/detail/yageo/RC0603FR-0730KL/727140,Bottom feedback resistor for the 7.5 V and 5 V bucks (Vout = 0.6 V x (1 + Rtop/Rbot)). We checked every catalog resistor pair: none gives 7.5 V or 5 V within 3% while keeping the feed-forward zero. (We did move the 3.3 V rail to catalog-only 210k/47k/7 pF.)
+348kΩ,R511,1,3,R_0603_1608Metric,CR0603-FX-3483ELF,Bourns,Specialty,DigiKey,118-CR0603-FX-3483ELFCT-ND,https://www.digikey.com/en/products/result?keywords=CR0603-FX-3483ELF,Top feedback resistor for the 7.5 V servo rail (348k/30k gives 7.56 V). Not in the catalog; see the 30k row. Bourns part used because the Yageo 348k is backordered on DigiKey.
+220kΩ,R512,1,3,R_0603_1608Metric,RC0603FR-07220KL,YAGEO,Specialty,DigiKey,311-220KHRCT-ND,https://www.digikey.com/en/products/detail/yageo/RC0603FR-07220KL/727062,Top feedback resistor for the 5 V Pi/logic rail (220k/30k gives 5.00 V). Not in the catalog; see the 30k row.
+210kΩ,R513,1,3,R_0603_1608Metric,CRCW0603210KFKEA,Vishay Dale,Course catalog v3,,,,
+0Ω,"R517,R518,R519",3,5,R_0603_1608Metric,RC0603JR-070RL,YAGEO,Course catalog v3,,,,
+SWT0210-045026GSA_REVA,"S401,S701,S702,S1101,S1102",5,7,SW_SWT0210-045026GSA_REVA,SWT0210-045026GSA,GCT,Course catalog v3,,,,
+INA180A1,U201,1,3,SOT-23-5,INA180A1IDBVR,Texas Instruments,Specialty,DigiKey,296-47652-1-ND,https://www.digikey.com/en/products/detail/texas-instruments/INA180A1IDBVR/8132986,"Servo-rail current sense with the 40 mOhm shunt. Runs from 3.3 V, so its output goes straight into the STM32 ADC. The catalog ACS712 needs a 5 V supply plus a divider, and we already use two of them for the drive motors."
+L298N,U301,1,3,TO-220-15_P2.54x5.08mm_StaggerOdd_Lead4.58mm_Vertical,L298N,STMicroelectronics,Course catalog v3,,,,
+ACS712xLCTR-05B,"U302,U303",2,4,SOIC-8_3.9x4.9mm_P1.27mm,ACS712ELCTR-05B-T,Allegro MicroSystems,Course catalog v3,,,,
+TPS564252DRLR,"U501,U502,U503",3,5,SOT-563,TPS564252DRLR,Texas Instruments,Course catalog v3,,,,
+MCP2515-xST,"U601,U801,U901,U1001,U1201,U1301",6,8,TSSOP-20_4.4x6.5mm_P0.65mm,MCP2515T-I/ST,Microchip Technology,Course catalog v3,,,,
+SN65HVD231,"U602,U802,U902,U1002,U1202,U1302",6,8,SOIC-8_3.9x4.9mm_P1.27mm,SN65HVD231DR,Texas Instruments,Course catalog v3,,,,
+STM32F401RETx,"U701,U1101",2,4,LQFP-64_10x10mm_P0.5mm,STM32F401RET6TR,STMicroelectronics,Course catalog v3,,,,
+CX3225SB16000H0FLJCC,"Y601,Y701,Y801,Y901,Y1001,Y1101,Y1201,Y1301",8,10,OSCCC320X250X60N,CX3225SB16000H0FLJCC,KYOCERA AVX,Course catalog v3,,,,
+TestPoint 5015 SMT,"TP309,TP316,TP317,TP319,TP407,TP601,TP602,TP801,TP1002",9,11,TestPoint_Keystone_5015_Micro_Mini,5015,Keystone Electronics,Course catalog v3,,,,
+Heatsink for L298N,HS301,1,1,HSINK_6396BG,6396BG,"Boyd Laconia, LLC",Course catalog v3,,,,
+FUSE AUTO 15A 32VDC MINI BLADE,F501 (fuse in holder),1,3,-,0297015.WXNV,Littelfuse,Specialty,DigiKey,F992-ND,https://www.digikey.com/en/products/result?keywords=0297015.WXNV,Fuse for F501 holder. 15 A covers 2x motor stall + servo + Pi with margin.
+TEST POINT PC MINIATURE BLACK THT,"TP212,TP214,TP312,TP314,TP408,TP502,TP503,TP603,TP903,TP1003,TP1203,TP1303",12,14,-,5001,Keystone Electronics,Specialty,DigiKey,36-5001-ND,https://www.digikey.com/en/products/detail/keystone-electronics/5001/255327,Ground test points for scope probe ground clips. The board has through-hole footprints so the clips don't pull pads off. The catalog 5015 is SMT and is what we use for all signal test points.
+CONN JUMPER SHUNT 2POS GOLD 2.54MM,"J201,J202,J301,J302,J502,J503,J504,J505,J506,J601,J602,J801,J802,J901,J902,J1001,J1002,J1201,J1202,J1301,J1302",21,24,-,SPC02SYAN,Sullins Connector Solutions,Specialty,DigiKey,S9001-ND,https://www.digikey.com/en/products/detail/sullins-connector-solutions/SPC02SYAN/76375,"Shunts for the 2-pin config headers: CAN termination, regulator enables, power-good LEDs, and current-sense selects. The catalog has headers but no shunts."
+"3S LiHV 11.4V 3600mAh 60C, XT60, JST-XH balance",-,1,1,-,B0D2Y2RKYP,OVONIC,Specialty,Amazon,B0D2Y2RKYP,https://www.amazon.com/dp/B0D2Y2RKYP,Car battery. 3S feeds the 12 V motor rail directly. 3600 mAh covers drive motors + servo + Pi 4 for a full lab session. XT60 matches J501.
+"1-4S LiPo/LiHV AC balance charger 2.5A, XT60 (US plug)",-,1,1,-,"M4AC (XT60, US plug)",ToolkitRC,Specialty,Amazon,B08LVV4G52,https://www.amazon.com/dp/B08LVV4G52,"Charger for the 3S battery, needs LiHV mode. Runs from a wall outlet so no separate supply is needed. Moved from GetFPV to Amazon to meet the vendor list."
+LiPo fire-safe charging/storage bag 260x130x180 mm,-,1,1,-,B091L1XCF3,OVONIC,Specialty,Amazon,B091L1XCF3,https://www.amazon.com/dp/B091L1XCF3,Required for safely charging and storing the LiPo in the lab.
+"XT60H female to 4 mm banana lead, 12 AWG, 30 cm (2 pcs)",-,1,1,-,B0CMZSLDBG,FLY RC,Specialty,Amazon,B0CMZSLDBG,https://www.amazon.com/dp/B0CMZSLDBG,"Powers the board through J501 from a current-limited bench supply during bring-up, before the LiPo is connected."

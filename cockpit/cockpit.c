@@ -121,20 +121,42 @@
 #define STEER_MAX       32766
 #define THROTTLE_MAX    32767
 /*
- * mac_proxy.py convention: lRz = 0 released .. 32767 fully pressed. Our G920's brake
- * pedal doesn't always rest at 0: depending on its power-up calibration it rests at 0
- * or around 29426..30582 (2026-11-16: 30582), always rising to 32767 when pressed. So the
- * rest point is learned: the lowest lRz seen (build_ctrl), plus a 3 % dead band of the
- * remaining range so a released pedal reads 0 %. Starting the proxy with the brake held
- * reads 0 % until the pedal is first released.
+ * Brake (TD-03). mac_proxy.py convention: lRz = 0 released .. 32767 fully pressed, but our
+ * G920's brake doesn't rest at 0: it rests anywhere in 29426..30968 (2026-11-16 .. 12-10),
+ * a different value after each release, and rises to 32767 when pressed. That drift is a
+ * third of the pedal's whole range, so the zero point is a fixed raw value above every rest
+ * reading seen, not a learned one: one stray low reading (SDL starts an axis at 0.0, which
+ * the proxy sends as 16383) would otherwise move the zero for good and latch the brake.
+ * Above BRAKE_ZERO the brake scales linearly to 100 %; N3 brakes from 50 % (raw ~32000).
+ * A pedal that rests at 0 works too, it just has to be pressed nearly to the floor.
  */
 #define BRAKE_FULL      32767
-#define BRAKE_DEADBAND_PCT 3
+#define BRAKE_ZERO      31300 /* highest rest seen (30968) plus margin */
 #define TURN_ARM        1000  /* steer past this in the turn direction arms self-cancel */
 #define TURN_CENTER     500   /* back inside this: cancel */
 
 /* ------------------------------ GPIO (BCM) ----------------------------- */
 
+/*
+ * Two wirings, picked at build time: the breadboard (default) or the PCB's J401
+ * (make PCB=1; PCB=1 cockpit/deploy.sh). J401 uses the Pi's own pin numbers.
+ */
+#ifdef PCB
+#define GPIO_UDP_RX   17 /* pin 11, TP405 */
+#define GPIO_CMD_TX   27 /* pin 13, TP402 */
+#define GPIO_CAN_TX_A 22 /* pin 15, TP404 */
+#define GPIO_CAN_TX_B 23 /* pin 16, TP406 */
+#define GPIO_DEG_A    5  /* pin 29, LED via R402 */
+#define GPIO_DEG_B    6  /* pin 31, LED via R403 */
+#define GPIO_ERR      16 /* pin 36, LED via R401 */
+#define GPIO_TEST_BTN 26 /* pin 37, S401 to GND (TP410): an input with the internal pull-up */
+/* Lab 5 signals with no PCB net: unconnected J401 pins, probe them on the Pi's header */
+#define GPIO_LEADER   12 /* pin 32 */
+#define GPIO_SYNC     13 /* pin 33 */
+#define GPIO_REF_RX   19 /* pin 35 */
+#define GPIO_PPS      20 /* pin 38 */
+#define GPIO_HZ       21 /* pin 40 */
+#else
 #define GPIO_UDP_RX   5
 #define GPIO_CMD_TX   6
 #define GPIO_CAN_TX_A 13
@@ -147,6 +169,7 @@
 #define GPIO_REF_RX   27 /* Lab 5 test point, pin 13: toggles on every REF received */
 #define GPIO_PPS      22 /* Lab 5, pin 15: rising edge at every whole second of global time */
 #define GPIO_HZ       23 /* Lab 5, pin 16: the hazard lamp, timed from global time like FL/RL */
+#endif
 
 static volatile uint32_t *gpio; /* /dev/gpiomem: memory-mapped hardware registers */
 
@@ -164,6 +187,22 @@ static void gpio_output(int pin)
 	GPFSEL(pin / 10) = v;
 	GPCLR0 = 1u << pin;
 }
+
+#ifdef GPIO_TEST_BTN
+/* BCM2711 (Pi 4) pull control: 2 bits per pin, 16 pins per register, 01 = pull-up */
+#define GPPUPPDN(n) (gpio[0xE4 / 4 + (n)])
+
+static void gpio_input_pullup(int pin)
+{
+	GPFSEL(pin / 10) &= ~(7u << ((pin % 10) * 3)); /* input first: never drive the button */
+
+	uint32_t v = GPPUPPDN(pin / 16);
+
+	v &= ~(3u << ((pin % 16) * 2));
+	v |= 1u << ((pin % 16) * 2);
+	GPPUPPDN(pin / 16) = v;
+}
+#endif
 
 static void gpio_put(int pin, bool on)
 {
@@ -199,6 +238,9 @@ static int gpio_init(void)
 	for (size_t i = 0; i < sizeof(pins) / sizeof(pins[0]); i++) {
 		gpio_output(pins[i]);
 	}
+#ifdef GPIO_TEST_BTN
+	gpio_input_pullup(GPIO_TEST_BTN);
+#endif
 	gpio_put(GPIO_ERR, true); /* power up in ERROR */
 	return 0;
 }
@@ -497,19 +539,13 @@ static void build_ctrl(const DIJOYSTATE2_t *s, uint8_t d[8])
 	}
 	uint8_t thr_pct = (thr < 0 || thr > THROTTLE_MAX) ? 0xFF : (uint8_t)(thr * 100 / THROTTLE_MAX);
 	uint8_t brk_pct;
-	static int brk_rest = BRAKE_FULL; /* the lowest lRz seen: the released pedal */
-
-	if (brk >= 0 && brk < brk_rest) {
-		brk_rest = brk;
-	}
-	int brk_zero = brk_rest + (BRAKE_FULL - brk_rest) * BRAKE_DEADBAND_PCT / 100;
 
 	if (brk < 0 || brk > BRAKE_FULL) {
 		brk_pct = 0xFF;
-	} else if (brk <= brk_zero || brk_zero >= BRAKE_FULL) {
+	} else if (brk <= BRAKE_ZERO) {
 		brk_pct = 0;
 	} else {
-		brk_pct = (uint8_t)((brk - brk_zero) * 100 / (BRAKE_FULL - brk_zero));
+		brk_pct = (uint8_t)((brk - BRAKE_ZERO) * 100 / (BRAKE_FULL - BRAKE_ZERO));
 	}
 
 	if (s->rgbButtons[WHEEL_BTN_SELF_TEST]) {
@@ -536,13 +572,32 @@ static void build_ctrl(const DIJOYSTATE2_t *s, uint8_t d[8])
 	steer_last = (int16_t)steer;
 }
 
+/* A test button press (the wheel's, or S401 on the PCB): single press = cockpit zone
+ * fails, double press = clear. Caller holds st_lock; true = send the FAULT (after unlocking). */
+static bool test_press(void)
+{
+	static int64_t clear_press = -1;
+	int64_t t = now_ms();
+
+	if (!test_latched) {
+		fail(FAULT_TEST_BUTTON);
+		clear_press = -1;
+		return true;
+	}
+	if (clear_press >= 0 && t - clear_press <= DOUBLE_MS) {
+		test_latched = false;
+		clear_press = -1;
+	} else {
+		clear_press = t;
+	}
+	return false;
+}
+
 static void handle_buttons(uint8_t buttons, int16_t steer)
 {
 	static uint8_t prev;
 	static bool armed;
-	static int64_t clear_press = -1;
 	uint8_t pressed = buttons & ~prev;
-	int64_t t = now_ms();
 	bool raise = false;
 
 	prev = buttons;
@@ -566,18 +621,8 @@ static void handle_buttons(uint8_t buttons, int16_t steer)
 		armed = false;
 	}
 
-	/* Wheel test button: single press = cockpit zone fails, double press = clear. */
 	if (pressed & BTN_SELF_TEST) {
-		if (!test_latched) {
-			fail(FAULT_TEST_BUTTON);
-			raise = true;
-			clear_press = -1;
-		} else if (clear_press >= 0 && t - clear_press <= DOUBLE_MS) {
-			test_latched = false;
-			clear_press = -1;
-		} else {
-			clear_press = t;
-		}
+		raise = test_press();
 	}
 	pthread_mutex_unlock(&st_lock);
 
@@ -585,6 +630,39 @@ static void handle_buttons(uint8_t buttons, int16_t steer)
 		send_fault(FAULT_TEST_BUTTON);
 	}
 }
+
+#ifdef GPIO_TEST_BTN
+/* S401 (PCB): sampled every 5 ms; a new level counts once it has held for 20 ms (debounce).
+ * Works with or without the proxy, like the STM32s' TEST_BTN. */
+static void *button_thread(void *arg)
+{
+	bool down = false;
+	int held = 0;
+
+	(void)arg;
+	while (1) {
+		bool level_down = (GPLEV0 & (1u << GPIO_TEST_BTN)) == 0; /* pressed = pulled to GND */
+
+		if (level_down == down) {
+			held = 0;
+		} else if (++held >= 4) {
+			down = level_down;
+			held = 0;
+			if (down) {
+				pthread_mutex_lock(&st_lock);
+				bool raise = test_press();
+				pthread_mutex_unlock(&st_lock);
+
+				if (raise) {
+					send_fault(FAULT_TEST_BUTTON);
+				}
+			}
+		}
+		usleep(5000);
+	}
+	return NULL;
+}
+#endif
 
 static void *udp_thread(void *arg)
 {
@@ -1099,7 +1177,10 @@ static void *periodic_thread(void *arg)
 		/* HB_N1 */
 		hb[1] = zone_ok ? HB_STATE_OK : HB_STATE_ERROR;
 		hb[2] = (degraded[BUS_A] ? 0 : HB_HEALTH_A) | (degraded[BUS_B] ? 0 : HB_HEALTH_B);
-		hb[3] = test_latched ? 1 : 0; /* our own local fault */
+		/* Our own local fault: the test button, or the proxy stopped (Lab 1 R3: the cockpit
+		 * fails when the UDP stream stops, and the other zones go to system ERROR, so
+		 * N3 brakes instead of holding the last throttle). Clears when the stream resumes. */
+		hb[3] = (test_latched || !udp_fresh) ? 1 : 0;
 
 		/* Blinker master: hazards whenever any zone is in error. */
 		bool any_error = !zone_ok || peer_state[ZONE_N2] == HB_STATE_ERROR ||
@@ -1467,6 +1548,9 @@ int main(void)
 	start_thread(periodic_thread, 60, rt);
 	start_thread(pps_thread, 85, rt);       /* Lab 5: the edge on time, above everything */
 	start_thread(hz_thread, 50, rt);
+#ifdef GPIO_TEST_BTN
+	start_thread(button_thread, 55, rt);
+#endif
 	printf("cockpit up%s. Commands: b = inject bad CTRL, q = quit, h = the Raft ones\n",
 	       rt ? " (SCHED_FIFO, core 3)" : " (normal priority; sudo for SCHED_FIFO)");
 

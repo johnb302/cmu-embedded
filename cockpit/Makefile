@@ -3,6 +3,7 @@
 #
 # Part 2 default_leader and the election seed, the same values as the STM32 builds:
 #   make RAFT_LEADER=random RAFT_SEED=9      (defaults: cockpit, 1)
+# On the PCB (J401) instead of the breadboard: make PCB=1
 # deploy.sh passes them through and always rebuilds, since make can't see a changed flag.
 
 CC     = gcc
@@ -23,6 +24,10 @@ CFLAGS += -DRAFT_DEFAULT_LEADER=$(LEADER_$(RAFT_LEADER))
 endif
 ifdef RAFT_SEED
 CFLAGS += -DRAFT_SEED=$(RAFT_SEED)
+endif
+# The PCB's J401 pin mapping (cockpit.c, GPIO section): make PCB=1
+ifdef PCB
+CFLAGS += -DPCB
 endif
 
 cockpit: $(SRC) $(HDR)
