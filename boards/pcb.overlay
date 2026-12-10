@@ -1,0 +1,98 @@
+/*
+ * Custom PCB (front_rear_dual_can), applied on top of nucleo_f401re_lab3.overlay:
+ *   -DEXTRA_DTC_OVERLAY_FILE=boards/pcb.overlay
+ * Pin numbers come from U701 (front, N2) and U1101 (rear, N3), which are wired the same way.
+ */
+
+/* 16 MHz crystal (Y701/Y1101) in place of the Nucleo's 8 MHz ST-LINK clock (bypass) */
+&clk_hse {
+	/delete-property/ hse-bypass;
+	clock-frequency = <DT_FREQ_M(16)>;
+};
+
+/* Same 84 MHz SYSCLK as the Nucleo: 16 MHz / 16 * 336 / 4 */
+&pll {
+	div-m = <16>;
+};
+
+/ {
+	zephyr,user {
+		deg-a-gpios = <&gpiob 12 GPIO_ACTIVE_HIGH>;     /* DEG_A LED */
+		relay-tx-gpios = <&gpiob 13 GPIO_ACTIVE_HIGH>;  /* front: RELAY (TP209) */
+		pwm-set-gpios = <&gpiob 13 GPIO_ACTIVE_HIGH>;   /* rear: PWM_SET (TP309) */
+		/*
+		 * The PCB has no Lab 5 LEDs. These are unconnected MCU pins. The Nucleo's PA0/PA8/PC8/PC9
+		 * are the rear encoder inputs and L298 IN3/IN4 on the PCB, so don't use them.
+		 */
+		leader-gpios = <&gpiob 14 GPIO_ACTIVE_HIGH>;
+		sync-gpios = <&gpiob 15 GPIO_ACTIVE_HIGH>;
+		ref-rx-gpios = <&gpioc 6 GPIO_ACTIVE_HIGH>;
+		pps-gpios = <&gpiob 7 GPIO_ACTIVE_HIGH>;
+		/*
+		 * Rear: L298 direction pins, chosen so DIR high = forward on the car (checked on the
+		 * bench, wheels lifted). Right motor (J304, bridge A): DIR_A = IN2 (PD2), IN1 (PC12) held
+		 * low. Left motor (J303, bridge B, mounted mirrored): DIR_B = IN3 (PC8), IN4 (PC9) held low.
+		 * The PCB's TP319 is on IN1, so it stays low: probe DIR_A on U301 pin 7 (IN2) instead.
+		 * ENB (PA15) = TIM2 CH1, the same timer and 1 kHz period as EN_A (TIM2 CH3, PB10).
+		 */
+		dir-a-gpios = <&gpiod 2 GPIO_ACTIVE_HIGH>;
+		dir-b-gpios = <&gpioc 8 GPIO_ACTIVE_HIGH>;
+		pwms = <&servo_pwm 3 PWM_MSEC(20) PWM_POLARITY_NORMAL>,
+		       <&pwm2 3 PWM_MSEC(1) PWM_POLARITY_NORMAL>,
+		       <&pwm2 1 PWM_MSEC(1) PWM_POLARITY_NORMAL>;
+		pwm-names = "srv", "pwm_out", "pwm_out_b";
+	};
+};
+
+&pwm2 {
+	pinctrl-0 = <&tim2_ch3_pb10 &tim2_ch1_pa15>;
+};
+
+/*
+ * The Nucleo board enables these, but on the PCB their pins are taken:
+ * SPI2 = PB12-PB15 (DEG_A, RELAY/PWM_SET, LEADER, SYNC), I2C3 = PA8/PC9 (ENC_R_A, L298 IN4).
+ */
+&spi2 {
+	status = "disabled";
+};
+
+&i2c3 {
+	status = "disabled";
+};
+
+/*
+ * L298 (U301, rear) inputs, all held low from GPIO init, before any app code runs.
+ * N3 then takes over IN2 (PD2) as DIR_A and IN3 (PC8) as DIR_B; IN1 and IN4 stay low,
+ * so there is no reverse. On the front MCU these pins are unconnected.
+ */
+&gpioc {
+	l298-in1-hog {
+		gpio-hog;
+		gpios = <12 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "L298_IN1";
+	};
+
+	l298-in3-hog {
+		gpio-hog;
+		gpios = <8 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "L298_IN3";
+	};
+
+	l298-in4-hog {
+		gpio-hog;
+		gpios = <9 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "L298_IN4";
+	};
+};
+
+&gpiod {
+	l298-in2-hog {
+		gpio-hog;
+		gpios = <2 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "L298_IN2";
+	};
+};
